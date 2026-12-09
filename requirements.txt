@@ -1,0 +1,9 @@
+torch>=2.5
+torchvision>=0.20
+numpy
+Pillow
+matplotlib
+scipy
+scikit-learn
+streamlit
+tqdm

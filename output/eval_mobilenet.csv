@@ -1,0 +1,17 @@
+true_class,pred_class,confidence
+blackberry lily,lenten rose,0.4198
+blackberry lily,globe thistle,0.5474
+pink-yellow dahlia,globe thistle,0.5123
+pink-yellow dahlia,globe thistle,0.5140
+pink-yellow dahlia,globe thistle,0.9318
+pink-yellow dahlia,common dandelion,0.3339
+pink-yellow dahlia,globe thistle,0.6370
+pink-yellow dahlia,globe thistle,0.4830
+sweet william,lenten rose,0.3589
+sweet william,balloon flower,0.9951
+sweet william,balloon flower,0.8616
+sweet william,lenten rose,0.9795
+sweet william,lenten rose,0.9090
+sweet william,lenten rose,0.9279
+sweet william,lenten rose,0.9173
+yellow iris,lenten rose,0.3618

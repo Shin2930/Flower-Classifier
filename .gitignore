@@ -1,0 +1,7 @@
+data/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+output/check_sheet.png
+output/contact_sheet.png
