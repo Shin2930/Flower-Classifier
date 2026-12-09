@@ -9,6 +9,7 @@ compared side by side.
 Run:
     streamlit run app/app.py
 """
+import json
 import sys
 from pathlib import Path
 
@@ -20,8 +21,10 @@ from PIL import Image
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-from config import MODELS_DIR, IMG_SIZE, PREPARED            # noqa: E402
+from config import MODELS_DIR, IMG_SIZE                      # noqa: E402
 from models import BaselineCNN, MobileNetV2Transfer          # noqa: E402
+
+CLASS_NAMES_FILE = Path(__file__).with_name("class_names.json")
 
 MODEL_INFO = {
     "baseline":  "Baseline CNN (scratch)",
@@ -46,15 +49,7 @@ def load_model(key: str, n_classes: int):
 
 @st.cache_resource
 def get_class_names():
-    """Class names in MODEL index order (alphabetical folder order, exactly
-    what ImageFolder used during training - the same value train.py and
-    evaluate.py get from their loaders).
-    """
-    train_dir = PREPARED / "train"
-    if not train_dir.exists():
-        st.error("data/prepared/train not found - run `python src/data_prep.py` first.")
-        st.stop()
-    return sorted(d.name for d in train_dir.iterdir() if d.is_dir())
+    return json.loads(CLASS_NAMES_FILE.read_text(encoding="utf-8"))
 
 
 def preprocess(img: Image.Image):
